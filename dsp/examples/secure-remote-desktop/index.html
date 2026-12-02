@@ -1,0 +1,2453 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../gpu-iaas/">
+      
+      
+        <link rel="next" href="../ehrbase/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../imgs/logos/AIDA-icon-6.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Remote Desktop Access - AIDA Data Hub Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../style.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#secure-remote-desktop" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="AIDA Data Hub Documentation" class="md-header__button md-logo" aria-label="AIDA Data Hub Documentation" data-md-component="logo">
+      
+  <img src="../../../imgs/logos/aida-icon-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AIDA Data Hub Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Remote Desktop Access
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/NBISweden/aida-datahub-docs/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NBISweden/aida-datahub-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="AIDA Data Hub Documentation" class="md-nav__button md-logo" aria-label="AIDA Data Hub Documentation" data-md-component="logo">
+      
+  <img src="../../../imgs/logos/aida-icon-logo.png" alt="logo">
+
+    </a>
+    AIDA Data Hub Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NBISweden/aida-datahub-docs/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NBISweden/aida-datahub-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../data/data-sharing-decider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sharing requests - Decider guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../data/data-sharing-handler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sharing requests - Handler guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../data/data-sharing-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requesting access to AIDA Data Hub dataset through REMS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../data/download-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download a dataset from AIDA Nextcloud using rclone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../data/working-with-dicom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working with DICOM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data science platform
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data science platform
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/important-to-know/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Important information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/life-science-login/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Life science login
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-login/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First login
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/vm-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VM access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/basic-setup-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic network setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/exposing-https-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exposing https
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_7" id="__nav_2_1_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction to storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/storage/object-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/custom-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting up a custom HTTP Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sending emails from DSP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote cloud access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gpu-iaas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU IaaS with custom software and data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Desktop Access
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Desktop Access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instructions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instructions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-architecture-components-and-how-remote-desktop-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Architecture: components and how Remote Desktop works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-remote-desktop-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Remote desktop image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-variables-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Variables configuration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Variables configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#full-variable-reference-default-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full variable reference (default stack)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-public-url-localhost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default public URL (localhost)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-start-the-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Start the stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-first-login-guacamole-remote-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. First login: Guacamole → Remote Desktop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-optional-connect-a-generic-oidc-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Optional: connect a generic OIDC provider
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Optional: connect a generic OIDC provider">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-your-idp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In your IdP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In .env
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openid-variable-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenID variable reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-optional-local-keycloak-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Optional: local Keycloak profile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-file-sharing-guacamole-sftp-drag-and-drop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. File sharing: Guacamole SFTP drag and drop
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. File sharing: Guacamole SFTP drag and drop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guacamole-sftp-drag-and-drop-into-the-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guacamole SFTP (drag and drop into the desktop)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-add-connections-and-users-with-helper-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Add connections and users with helper scripts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Add connections and users with helper scripts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#add-an-rdp-connection-sftp-enabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add an RDP connection (SFTP enabled)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-a-user-guacamole-optional-keycloak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a user (Guacamole; optional Keycloak)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-a-connection-to-a-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link a connection to a user
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serve-guacamole-on-a-domain-with-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serve Guacamole on a domain with TLS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Serve Guacamole on a domain with TLS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#openstack-floating-ip-and-security-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenStack: floating IP and security groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-install-tls-materials-for-nginx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Install TLS materials for nginx
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-point-the-stack-at-the-public-hostname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Point the stack at the public hostname
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-start-the-stack-with-the-tls-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Start the stack with the TLS proxy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ehrbase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EHRbase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://status.aida.scilifelab.se/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instructions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instructions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-architecture-components-and-how-remote-desktop-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Architecture: components and how Remote Desktop works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-remote-desktop-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Remote desktop image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-variables-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Variables configuration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Variables configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#full-variable-reference-default-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full variable reference (default stack)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-public-url-localhost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default public URL (localhost)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-start-the-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Start the stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-first-login-guacamole-remote-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. First login: Guacamole → Remote Desktop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-optional-connect-a-generic-oidc-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Optional: connect a generic OIDC provider
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Optional: connect a generic OIDC provider">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-your-idp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In your IdP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In .env
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openid-variable-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenID variable reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-optional-local-keycloak-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Optional: local Keycloak profile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-file-sharing-guacamole-sftp-drag-and-drop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. File sharing: Guacamole SFTP drag and drop
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. File sharing: Guacamole SFTP drag and drop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guacamole-sftp-drag-and-drop-into-the-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guacamole SFTP (drag and drop into the desktop)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-add-connections-and-users-with-helper-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Add connections and users with helper scripts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Add connections and users with helper scripts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#add-an-rdp-connection-sftp-enabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add an RDP connection (SFTP enabled)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-a-user-guacamole-optional-keycloak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a user (Guacamole; optional Keycloak)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-a-connection-to-a-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link a connection to a user
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serve-guacamole-on-a-domain-with-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serve Guacamole on a domain with TLS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Serve Guacamole on a domain with TLS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#openstack-floating-ip-and-security-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenStack: floating IP and security groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-install-tls-materials-for-nginx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Install TLS materials for nginx
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-point-the-stack-at-the-public-hostname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Point the stack at the public hostname
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-start-the-stack-with-the-tls-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Start the stack with the TLS proxy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="secure-remote-desktop">Secure Remote Desktop</h1>
+<p>This tutorial walks through the deployment of a local <strong>Secure Remote Desktop (SRD)</strong>
+stack using Docker Compose. The stack is defined under <code>https://github.com/NBISweden/aida-datahub-docs/tree/main/docs/dsp/examples/secure-remote-desktop/</code>.</p>
+<p>To access the stack, you can clone the repository and run the stack locally.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/NBISweden/aida-datahub-docs.git
+<span class="nb">cd</span><span class="w"> </span>aida-datahub-docs/docs/dsp/examples/secure-remote-desktop
+</code></pre></div>
+<p>By default the stack uses <strong>Guacamole database authentication</strong>. Admin
+credentials are set in <code>.env</code> as <code>GUACAMOLE_ADMIN_USERNAME</code> /
+<code>GUACAMOLE_ADMIN_PASSWORD</code> (defaults <code>guacadmin</code> / <code>guacadmin</code>). OpenID Connect
+(any OIDC provider) and a local <strong>Keycloak</strong> Compose profile are optional.</p>
+<h2 id="topics">Topics</h2>
+<p>In this example you will:</p>
+<ol>
+<li>Understand each Compose service and how they connect.</li>
+<li>Choose (or swap) the remote desktop container image.</li>
+<li>Configure <code>.env</code> and start the stack.</li>
+<li>Sign in to Guacamole, open a remote desktop, and move files with Guacamole
+   SFTP (drag and drop).</li>
+<li>Optionally connect a generic OIDC provider (or the optional Keycloak
+   profile).</li>
+<li>Add Guacamole connections and users with the helper scripts in the
+   <code>secure-remote-desktop/</code> directory.</li>
+<li>Optionally serve Guacamole on a public domain with TLS (nginx profile).</li>
+</ol>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>This example assumes Docker Engine with Compose v2 and basic familiarity with
+browsers, RDP, and environment variables.</p>
+<p>To install Docker Engine, including Compose, follow the instructions available at
+<a href="https://docs.docker.com/engine/install/">Docker Engine installation</a>.</p>
+<p>On a DSP VM, outbound traffic is restricted. Configure the inspecting HTTP
+proxy first so Compose can pull images and packages from trusted repositories.
+See <a href="../../getting-started/basic-setup-network/">Basic setup for new VMs</a>.</p>
+<h2 id="instructions">Instructions</h2>
+<h3 id="1-architecture-components-and-how-remote-desktop-works">1. Architecture: components and how Remote Desktop works</h3>
+<p><img alt="SRD stack" src="../Stack.jpeg" /></p>
+<p><strong>Components (default stack):</strong></p>
+<ul>
+<li><strong>PostgreSQL</strong>: Guacamole database: users, permissions, and connections.</li>
+<li><strong>guacamole-schema</strong> / <strong>guacamole-db-init</strong>: One-shot: extracts and applies
+  the Guacamole JDBC schema, then sets the admin user from
+  <code>GUACAMOLE_ADMIN_USERNAME</code> / <code>GUACAMOLE_ADMIN_PASSWORD</code>.</li>
+<li><strong>guacd</strong>: Guacamole daemon: speaks RDP (and related protocols); Guacamole
+  proxies the browser session through it.</li>
+<li><strong>guacamole</strong>: Web UI and gateway at <code>/remote-desktops</code>. By default uses
+  database authentication (<code>EXTENSION_PRIORITY=*</code>).</li>
+<li><strong>remote-desktop-home-init</strong>: One-shot: owns <code>remote-desktop-home</code> as uid/gid
+  <code>1000</code> with mode <code>700</code> on <code>/home/ubuntu</code>.</li>
+<li><strong>remote-desktop</strong>: Desktop container reached over RDP (default image
+  <code>maiacloudai/ubuntu-rdp:1.0</code>). Receives RDP from guacd; SSH/SFTP on
+  port <code>2022</code> for Guacamole file transfer. See
+  <a href="#2-remote-desktop-image">Remote desktop image</a>.</li>
+</ul>
+<p><strong>Optional (Compose profile <code>keycloak</code>):</strong></p>
+<ul>
+<li><strong>keycloak</strong>: Sample identity provider. Hosts the <code>srd</code> realm and OpenID
+  client used when you enable Guacamole OpenID against this Keycloak.</li>
+<li><strong>keycloak-init</strong>: One-shot setup: creates realm <code>srd</code>, confidential client,
+  groups mapper, and a demo user
+  (defaults <code>admin@srd.dsp.se</code> / <code>admin</code>).</li>
+</ul>
+<p><strong>Optional (Compose profile <code>tls</code>):</strong></p>
+<ul>
+<li><strong>proxy</strong>: nginx TLS terminator on ports <code>80</code> / <code>443</code>. Proxies
+  <code>/remote-desktops/</code> to Guacamole (including WebSockets). Certificates live
+  in <code>certs/</code>.</li>
+</ul>
+<p><strong>End-to-end flow (default):</strong></p>
+<ol>
+<li>You open Guacamole in a browser at <code>http://localhost:8081/remote-desktops/</code>.</li>
+<li>You sign in with Guacamole database credentials
+   (<code>GUACAMOLE_ADMIN_USERNAME</code> / <code>GUACAMOLE_ADMIN_PASSWORD</code>).</li>
+<li>Guacamole loads your allowed connections from <strong>PostgreSQL</strong> and asks
+   <strong>guacd</strong> to open an <strong>RDP</strong> session to the <strong>remote-desktop</strong> container.</li>
+<li><strong>SFTP is enabled by default</strong> on the Guacamole RDP connection, so you can
+   drag and drop files from your local machine into the remote desktop
+   through the Guacamole UI (files land under <code>/home/ubuntu</code> via SSH/SFTP on
+   the desktop container).</li>
+</ol>
+<h3 id="2-remote-desktop-image">2. Remote desktop image</h3>
+<p>The Compose service <code>remote-desktop</code> runs the GUI workspace that Guacamole
+opens over RDP. This example uses:</p>
+<div class="highlight"><pre><span></span><code># Example only:
+maiacloudai/ubuntu-rdp:1.0
+# Use this image as a starting point or reference. You are responsible for
+# updating, maintaining, and securing any desktop image you use.
+# Or substitute your own compatible image as needed.
+</code></pre></div>
+<p>That image is an Ubuntu desktop with XRDP, SSH/SFTP, and tools such as
+<strong>3D Slicer</strong> and <strong>LibreOffice</strong>. Set it in <code>.env</code> as
+<code>REMOTE_DESKTOP_IMAGE</code> (see <code>test.env</code>).</p>
+<p>Any other container image can be used instead, as long as it exposes:</p>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Container port</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RDP</strong></td>
+<td><code>3389</code></td>
+<td>Desktop session via guacd / Guacamole</td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td><code>2022</code></td>
+<td>SFTP for Guacamole drag-and-drop file transfer</td>
+</tr>
+</tbody>
+</table>
+<p>The Guacamole connection created by <code>add_connection.sh</code> expects those ports
+on the Compose service hostname <code>remote-desktop</code>, with desktop login
+<code>ubuntu</code> / <code>ubuntu</code> and home directory <code>/home/ubuntu</code> (adjust the script or
+connection parameters if your image uses different credentials or paths).</p>
+<p>To swap the image:</p>
+<div class="highlight"><pre><span></span><code>REMOTE_DESKTOP_IMAGE=maiacloudai/ubuntu-rdp:1.0
+# or e.g. myregistry.example.com/my-rdp-desktop:tag
+</code></pre></div>
+<p>Then recreate the service:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--force-recreate<span class="w"> </span>remote-desktop
+</code></pre></div>
+<p>If you change RDP/SSH credentials or the SFTP root path, update the Guacamole
+connection (or re-run <code>add_connection.sh</code> with matching parameters) so
+Guacamole and SFTP still reach the desktop.</p>
+<h3 id="3-variables-configuration">3. Variables configuration</h3>
+<p>Credentials and URLs live in <code>.env</code>. Change them <strong>before the first
+<code>docker compose up</code></strong> when possible.</p>
+<p>One <code>test.env</code> example is available in the stack directory.</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>test.env
+</code></pre></div>
+<p>Then rename it to <code>.env</code>:</p>
+<div class="highlight"><pre><span></span><code>mv<span class="w"> </span>test.env<span class="w"> </span>.env
+</code></pre></div>
+<h4 id="full-variable-reference-default-stack">Full variable reference (default stack)</h4>
+<p>Variables that should be changed by users:</p>
+<ul>
+<li><code>POSTGRES_DB</code>: Should be changed by users to set the Guacamole JDBC
+  database name (default: <code>guacamole_db</code>)</li>
+<li><code>POSTGRES_USER</code>: Should be changed by users to specify the database user
+  Guacamole connects as (default: <code>guacamole_user</code>)</li>
+<li><code>POSTGRES_PASSWORD</code>: Should be changed by users to specify the database
+  password (default: <code>guacamole_password</code>)</li>
+<li><code>GUACAMOLE_ADMIN_USERNAME</code>: Should be changed by users to set the
+  Guacamole database admin username (default: <code>guacadmin</code>)</li>
+<li><code>GUACAMOLE_ADMIN_PASSWORD</code>: Should be changed by users to set the
+  Guacamole database admin password (default: <code>guacadmin</code>)</li>
+</ul>
+<p>Other variables:</p>
+<ul>
+<li><code>POSTGRES_PORT</code>: Host port for PostgreSQL (default <code>5432</code>)</li>
+<li><code>GUACD_PORT</code>: Host port for guacd (default <code>4822</code>)</li>
+<li><code>GUACAMOLE_HTTP_PORT</code>: Host port for Guacamole (default <code>8081</code>)</li>
+<li><code>OPENID_ENABLED</code>: Enable Guacamole OpenID (<code>false</code> by default)</li>
+<li><code>EXTENSION_PRIORITY</code>: Guacamole auth extension order (default <code>*</code>; use
+  <code>openid,*</code> when OpenID is enabled)</li>
+<li><code>REMOTE_DESKTOP_IMAGE</code>: Desktop container image (default
+  <code>maiacloudai/ubuntu-rdp:1.0</code>)</li>
+<li><code>REMOTE_DESKTOP_RDP_PORT</code>: Host port for direct RDP (default <code>3389</code>)</li>
+<li><code>REMOTE_DESKTOP_SSH_PORT</code>: Host port for SSH/SFTP used by Guacamole file
+  transfer (default <code>2022</code>)</li>
+<li><code>REMOTE_DESKTOP_TZ</code>: Timezone inside the remote desktop (default <code>Etc/UTC</code>)</li>
+<li><code>SERVER_NODENAME</code>: Public FQDN for the optional TLS nginx proxy (profile
+  <code>tls</code>; used in <code>Host</code> / <code>X-Forwarded-*</code> headers)</li>
+</ul>
+<h4 id="default-public-url-localhost">Default public URL (<code>localhost</code>)</h4>
+<div class="highlight"><pre><span></span><code>REMOTE_DESKTOP_URL=http://localhost:8081/remote-desktops/
+</code></pre></div>
+<h3 id="4-start-the-stack">4. Start the stack</h3>
+<p>From the <code>secure-remote-desktop</code> directory:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div>
+<p>This starts PostgreSQL, guacd, Guacamole, and the remote desktop. Keycloak is
+<strong>not</strong> started.</p>
+<p>When the stack is up:</p>
+<ul>
+<li><strong>Guacamole</strong>: <a href="http://localhost:8081/remote-desktops/">http://localhost:8081/remote-desktops/</a>
+  Sign in with <code>GUACAMOLE_ADMIN_USERNAME</code> / <code>GUACAMOLE_ADMIN_PASSWORD</code></li>
+<li><strong>Postgres</strong>: <code>localhost:5432</code>
+  <code>POSTGRES_USER</code> / <code>POSTGRES_PASSWORD</code>, DB <code>POSTGRES_DB</code></li>
+<li><strong>Direct RDP</strong>: <code>localhost:3389</code>
+  OS user <code>ubuntu</code> / <code>ubuntu</code> (not the Guacamole account)</li>
+<li><strong>SSH/SFTP</strong>: <code>localhost:2022</code>
+  <code>ubuntu</code> / <code>ubuntu</code> (used by Guacamole SFTP)</li>
+</ul>
+<h3 id="5-first-login-guacamole-remote-desktop">5. First login: Guacamole → Remote Desktop</h3>
+<ol>
+<li>Open Guacamole at <a href="http://localhost:8081/remote-desktops/">http://localhost:8081/remote-desktops/</a> (adjust the port
+   if you changed <code>GUACAMOLE_HTTP_PORT</code> in <code>.env</code>).</li>
+<li>Sign in with <strong><code>GUACAMOLE_ADMIN_USERNAME</code> / <code>GUACAMOLE_ADMIN_PASSWORD</code></strong>
+   (set by <code>guacamole-db-init</code> from <code>.env</code>).</li>
+<li>Open the <strong>Remote Desktop</strong> connection (create one with
+   <code>add_connection.sh</code> if none exists yet). Guacamole uses
+   guacd → RDP → remote-desktop. If the desktop prompts for a local login,
+   use <strong><code>ubuntu</code> / <code>ubuntu</code></strong>.</li>
+</ol>
+<h3 id="6-optional-connect-a-generic-oidc-provider">6. Optional: connect a generic OIDC provider</h3>
+<p>Guacamole’s OpenID extension works with any standards-compliant OIDC provider
+(Keycloak, Azure AD / Entra ID, Google, Okta, Auth0, etc.). Database users must
+still exist in Guacamole; the OIDC claim
+(<code>OPENID_USERNAME_CLAIM_TYPE</code>, default <code>email</code>) must match the Guacamole
+username.</p>
+<h4 id="in-your-idp">In your IdP</h4>
+<ol>
+<li>Create a <strong>confidential</strong> OIDC client for Guacamole.</li>
+<li>Set the redirect / callback URI to your Guacamole public URL, for example:
+   <code>http://localhost:8081/remote-desktops/</code></li>
+<li>Note the <strong>issuer</strong>, <strong>authorization</strong>, and <strong>JWKS</strong> endpoints from the
+   discovery document at
+   <code>{issuer}/.well-known/openid-configuration</code>.</li>
+<li>Note the client ID and client secret.</li>
+</ol>
+<h4 id="in-env">In <code>.env</code></h4>
+<div class="highlight"><pre><span></span><code>OPENID_ENABLED=true
+EXTENSION_PRIORITY=openid,*
+OPENID_AUTHORIZATION_ENDPOINT=https://idp.example.com/.../protocol/openid-connect/auth
+OPENID_JWKS_ENDPOINT=https://idp.example.com/.../protocol/openid-connect/certs
+OPENID_ISSUER=https://idp.example.com/...
+OPENID_CLIENT_ID=guacamole
+OPENID_CLIENT_SECRET=change-me
+OPENID_USERNAME_CLAIM_TYPE=email
+OPENID_REDIRECT_URI=http://localhost:8081/remote-desktops/
+OPENID_GROUPS_CLAIM_TYPE=groups
+</code></pre></div>
+<p><code>OPENID_JWKS_ENDPOINT</code> is fetched by the Guacamole container, so use a URL
+reachable from Docker (public HTTPS IdP, or a Compose service hostname).
+<code>OPENID_AUTHORIZATION_ENDPOINT</code>, <code>OPENID_ISSUER</code>, and <code>OPENID_REDIRECT_URI</code>
+must match what the <strong>browser</strong> sees.</p>
+<p>Apply and recreate Guacamole:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--force-recreate<span class="w"> </span>guacamole
+</code></pre></div>
+<p>Create a Guacamole user whose username equals the IdP claim (usually email),
+then link connections. On DSP, clear proxy variables so <code>curl</code> reaches local
+containers (see <a href="#9-add-connections-and-users-with-helper-scripts">helper scripts</a>):</p>
+<div class="highlight"><pre><span></span><code><span class="nv">http_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">https_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTP_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTPS_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">all_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">ALL_PROXY</span><span class="o">=</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">EMAIL</span><span class="o">=</span>user@example.com<span class="w"> </span><span class="nv">PASSWORD</span><span class="o">=</span>secret<span class="w"> </span>./add_user.sh
+<span class="nv">http_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">https_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTP_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTPS_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">all_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">ALL_PROXY</span><span class="o">=</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">USERNAME</span><span class="o">=</span>user@example.com<span class="w"> </span>./link_connection.sh
+</code></pre></div>
+<p>You can still fall back to database login (<code>guacadmin</code>) because
+<code>EXTENSION_PRIORITY=openid,*</code> keeps other auth methods available.</p>
+<h4 id="openid-variable-reference">OpenID variable reference</h4>
+<ul>
+<li><code>OPENID_AUTHORIZATION_ENDPOINT</code>: Browser-facing authorization URL</li>
+<li><code>OPENID_JWKS_ENDPOINT</code>: JWKS URL Guacamole uses to verify tokens</li>
+<li><code>OPENID_ISSUER</code>: Issuer claim Guacamole expects (must match the IdP)</li>
+<li><code>OPENID_CLIENT_ID</code>: OIDC client ID</li>
+<li><code>OPENID_CLIENT_SECRET</code>: Confidential client secret</li>
+<li><code>OPENID_USERNAME_CLAIM_TYPE</code>: Claim used as Guacamole username (default
+  <code>email</code>)</li>
+<li><code>OPENID_REDIRECT_URI</code>: Post-login return URL (Guacamole public URL +
+  <code>/remote-desktops/</code>)</li>
+<li><code>OPENID_GROUPS_CLAIM_TYPE</code>: Groups claim (default <code>groups</code>)</li>
+</ul>
+<h3 id="7-optional-local-keycloak-profile">7. Optional: local Keycloak profile</h3>
+<p>To run the bundled Keycloak as a sample IdP:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Uncomment / set the Keycloak + OPENID_* block in .env (see test.env), then:</span>
+docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>keycloak<span class="w"> </span>up<span class="w"> </span>-d
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--force-recreate<span class="w"> </span>guacamole
+</code></pre></div>
+<p>Keycloak-related variables:</p>
+<ul>
+<li><code>KEYCLOAK_ADMIN</code>: Bootstrap admin for Keycloak <strong>master</strong> realm (default: <code>admin</code>)</li>
+<li><code>KEYCLOAK_ADMIN_PASSWORD</code>: Password for that bootstrap admin (default: <code>admin</code>)</li>
+<li><code>KEYCLOAK_HTTP_PORT</code>: Host port for Keycloak (default <code>8080</code>)</li>
+<li><code>USER_EMAIL</code>: Demo user created by <code>keycloak-init</code>; also used as Guacamole
+  username when matching the email claim</li>
+<li><code>USER_PASSWORD</code>: Password for that demo user</li>
+</ul>
+<p>When the profile is up:</p>
+<ul>
+<li><strong>Keycloak admin</strong>: <a href="http://localhost:8080/admin">http://localhost:8080/admin</a>
+  <code>KEYCLOAK_ADMIN</code> / <code>KEYCLOAK_ADMIN_PASSWORD</code></li>
+<li>Guacamole redirects to Keycloak (<code>srd</code> realm) when OpenID is enabled</li>
+<li>Demo IdP user defaults: <code>admin@srd.dsp.se</code> / <code>admin</code></li>
+</ul>
+<p>Example OpenID settings for the bundled Keycloak:</p>
+<div class="highlight"><pre><span></span><code>OPENID_ENABLED=true
+EXTENSION_PRIORITY=openid,*
+OPENID_CLIENT_ID=srd
+OPENID_CLIENT_SECRET=a7941129f1f1818072258721
+OPENID_AUTHORIZATION_ENDPOINT=http://localhost:8080/realms/srd/protocol/openid-connect/auth
+OPENID_JWKS_ENDPOINT=http://keycloak:8080/realms/srd/protocol/openid-connect/certs
+OPENID_ISSUER=http://localhost:8080/realms/srd
+OPENID_REDIRECT_URI=http://localhost:8081/remote-desktops/
+OPENID_USERNAME_CLAIM_TYPE=email
+USER_EMAIL=admin@srd.dsp.se
+USER_PASSWORD=admin
+</code></pre></div>
+<p>Also create / link the matching Guacamole user:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">EMAIL</span><span class="o">=</span>admin@srd.dsp.se<span class="w"> </span><span class="nv">PASSWORD</span><span class="o">=</span>admin<span class="w"> </span><span class="nv">USE_KEYCLOAK</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>./add_user.sh
+<span class="nv">USERNAME</span><span class="o">=</span>admin@srd.dsp.se<span class="w"> </span><span class="nv">GRANT_ADMIN</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>./link_connection.sh
+</code></pre></div>
+<h3 id="8-file-sharing-guacamole-sftp-drag-and-drop">8. File sharing: Guacamole SFTP drag and drop</h3>
+<h4 id="guacamole-sftp-drag-and-drop-into-the-desktop">Guacamole SFTP (drag and drop into the desktop)</h4>
+<p>The RDP connection is configured with <strong><code>enable-sftp: true</code></strong>. Guacamole opens
+a parallel SFTP channel to the remote desktop (<code>sftp-hostname</code> /
+<code>REMOTE_DESKTOP_SSH_PORT</code>, user <code>ubuntu</code>) with root directory <code>/home/ubuntu</code>.</p>
+<p>In the Guacamole session you can drag and drop files from your local machine
+into the remote desktop; they appear under the user’s home directory without a
+separate SFTP client.</p>
+<h3 id="9-add-connections-and-users-with-helper-scripts">9. Add connections and users with helper scripts</h3>
+<p>The <code>secure-remote-desktop/</code> directory includes shell helpers that talk to the
+Guacamole REST API. They default to <code>GUACAMOLE_ADMIN_USERNAME</code> /
+<code>GUACAMOLE_ADMIN_PASSWORD</code> (or <code>guacadmin</code> / <code>guacadmin</code>) and URLs for a local
+Compose stack. Adjust <code>GUACAMOLE_URL</code>, credentials, emails, and connection
+names as needed.
+Requires <code>curl</code> and <code>jq</code>:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>curl<span class="w"> </span>jq
+</code></pre></div>
+<p>Run them from a machine that can reach Guacamole, typically after
+<code>docker compose up -d</code>.</p>
+<p>On DSP VMs the inspecting HTTP proxy is usually set in the environment. Clear
+those proxy variables when calling the helpers so <code>curl</code> talks to local
+containers (<code>localhost</code>) directly instead of being redirected through the
+proxy:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">http_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">https_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTP_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTPS_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">all_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">ALL_PROXY</span><span class="o">=</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./add_connection.sh
+
+<span class="nv">http_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">https_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTP_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTPS_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">all_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">ALL_PROXY</span><span class="o">=</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">EMAIL</span><span class="o">=</span>user@example.com<span class="w"> </span><span class="nv">PASSWORD</span><span class="o">=</span>secret<span class="w"> </span>./add_user.sh
+
+<span class="nv">http_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">https_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTP_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTPS_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">all_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">ALL_PROXY</span><span class="o">=</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">USERNAME</span><span class="o">=</span>user@example.com<span class="w"> </span>./link_connection.sh
+</code></pre></div>
+<h4 id="add-an-rdp-connection-sftp-enabled">Add an RDP connection (SFTP enabled)</h4>
+<p>Script: <a href="add_connection.sh"><code>add_connection.sh</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+
+<span class="nv">GUACAMOLE_URL</span><span class="o">=</span><span class="s2">"http://localhost:8081/remote-desktops"</span>
+<span class="nv">GUACAMOLE_DATA_SOURCE</span><span class="o">=</span><span class="s2">"postgresql"</span>
+<span class="nv">GUACAMOLE_USERNAME</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">GUACAMOLE_USERNAME</span><span class="k">:-</span><span class="si">${</span><span class="nv">GUACAMOLE_ADMIN_USERNAME</span><span class="k">:-</span><span class="nv">guacadmin</span><span class="si">}}</span><span class="s2">"</span>
+<span class="nv">GUACAMOLE_PASSWORD</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">GUACAMOLE_PASSWORD</span><span class="k">:-</span><span class="si">${</span><span class="nv">GUACAMOLE_ADMIN_PASSWORD</span><span class="k">:-</span><span class="nv">guacadmin</span><span class="si">}}</span><span class="s2">"</span>
+<span class="nv">CONNECTION_NAME</span><span class="o">=</span><span class="s2">"Remote-Desktop"</span>
+<span class="nv">SSH_PORT</span><span class="o">=</span><span class="s2">"2022"</span>
+
+<span class="nv">authToken</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-kX<span class="w"> </span>POST<span class="w"> </span><span class="nv">$GUACAMOLE_URL</span>/api/tokens<span class="w"> </span><span class="se">\</span>
+-H<span class="w"> </span><span class="s2">"Content-Type: application/x-www-form-urlencoded"</span><span class="w"> </span><span class="se">\</span>
+-d<span class="w"> </span><span class="s2">"username=</span><span class="nv">$GUACAMOLE_USERNAME</span><span class="s2">&amp;password=</span><span class="nv">$GUACAMOLE_PASSWORD</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.authToken'</span><span class="k">)</span>
+
+curl<span class="w"> </span>-kX<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="nv">$GUACAMOLE_URL</span>/api/session/data/<span class="nv">$GUACAMOLE_DATA_SOURCE</span>/connections?token<span class="o">=</span><span class="si">${</span><span class="nv">authToken</span><span class="si">}</span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">           "parentIdentifier": "ROOT",</span>
+<span class="s1">           "name": "'</span><span class="nv">$CONNECTION_NAME</span><span class="s1">'",</span>
+<span class="s1">           "protocol": "rdp",</span>
+<span class="s1">           "attributes": {},</span>
+<span class="s1">           "parameters": {</span>
+<span class="s1">             "hostname": "remote-desktop",</span>
+<span class="s1">             "port": "3389",</span>
+<span class="s1">             "username": "ubuntu",</span>
+<span class="s1">             "password": "ubuntu",</span>
+<span class="s1">             "security": "any",</span>
+<span class="s1">             "ignore-cert": "true",</span>
+<span class="s1">             "disable-copy": "true",</span>
+<span class="s1">             "enable-sftp": "true",</span>
+<span class="s1">             "sftp-hostname": "remote-desktop",</span>
+<span class="s1">             "sftp-port": "'</span><span class="nv">$SSH_PORT</span><span class="s1">'",</span>
+<span class="s1">             "sftp-username": "ubuntu",</span>
+<span class="s1">             "sftp-password": "ubuntu",</span>
+<span class="s1">             "sftp-root-directory": "/home/ubuntu",</span>
+<span class="s1">             "sftp-directory": "/home/ubuntu"</span>
+<span class="s1">           }</span>
+<span class="s1">         }'</span>
+</code></pre></div>
+<p>Note <code>enable-sftp: true</code> and the <code>sftp-*</code> parameters: that is what enables
+browser drag-and-drop file transfer into the remote desktop.</p>
+<h4 id="add-a-user-guacamole-optional-keycloak">Add a user (Guacamole; optional Keycloak)</h4>
+<p>Script: <a href="add_user.sh"><code>add_user.sh</code></a></p>
+<p>Creates a Guacamole database user by default. Set <code>USE_KEYCLOAK=true</code> only when
+the Keycloak profile is running and you also want the user in Keycloak.</p>
+<p>Prefix with the proxy-clearing assignments shown above when running on DSP.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">EMAIL</span><span class="o">=</span>user@example.com<span class="w"> </span><span class="nv">PASSWORD</span><span class="o">=</span>secret<span class="w"> </span>./add_user.sh
+
+<span class="c1"># With optional Keycloak:</span>
+<span class="nv">EMAIL</span><span class="o">=</span>user@srd.dsp.se<span class="w"> </span><span class="nv">PASSWORD</span><span class="o">=</span>secret<span class="w"> </span><span class="nv">USE_KEYCLOAK</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>./add_user.sh
+</code></pre></div>
+<p>When OpenID is enabled, the Guacamole username must match the IdP claim
+(default: email).</p>
+<h4 id="link-a-connection-to-a-user">Link a connection to a user</h4>
+<p>Shared script: <a href="link_connection.sh"><code>link_connection.sh</code></a></p>
+<p>Grants <code>READ</code> on <code>CONNECTION_NAME</code> (default <code>Remote-Desktop</code>). Set
+<code>GRANT_ADMIN=true</code> to also grant <code>ADMINISTER</code>.</p>
+<p>Convenience wrappers:</p>
+<ul>
+<li><a href="link_connection_to_admin.sh"><code>link_connection_to_admin.sh</code></a>
+  — demo admin (<code>admin@srd.dsp.se</code>) with <code>GRANT_ADMIN=true</code></li>
+<li><a href="link_connection_to_user.sh"><code>link_connection_to_user.sh</code></a>
+  — demo user (<code>user@srd.dsp.se</code>) with <code>READ</code> only</li>
+</ul>
+<p>Prefix with the proxy-clearing assignments shown above when running on DSP.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Default database admin already has access after creating the connection as guacadmin.</span>
+<span class="c1"># For additional users:</span>
+<span class="nv">USERNAME</span><span class="o">=</span>user@example.com<span class="w"> </span>./link_connection.sh
+
+<span class="c1"># OIDC / Keycloak demo accounts:</span>
+<span class="nv">USERNAME</span><span class="o">=</span>admin@srd.dsp.se<span class="w"> </span><span class="nv">GRANT_ADMIN</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>./link_connection.sh
+<span class="nv">USERNAME</span><span class="o">=</span>user@srd.dsp.se<span class="w"> </span>./link_connection.sh
+
+<span class="c1"># or</span>
+./link_connection_to_admin.sh
+./link_connection_to_user.sh
+</code></pre></div>
+<p>Typical sequence for a new colleague (include the DSP proxy-clearing prefix):</p>
+<div class="highlight"><pre><span></span><code><span class="nv">http_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">https_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTP_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTPS_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">all_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">ALL_PROXY</span><span class="o">=</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">EMAIL</span><span class="o">=</span>user@example.com<span class="w"> </span><span class="nv">PASSWORD</span><span class="o">=</span>secret<span class="w"> </span>./add_user.sh
+<span class="nv">http_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">https_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTP_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">HTTPS_PROXY</span><span class="o">=</span><span class="w"> </span><span class="nv">all_proxy</span><span class="o">=</span><span class="w"> </span><span class="nv">ALL_PROXY</span><span class="o">=</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">USERNAME</span><span class="o">=</span>user@example.com<span class="w"> </span>./link_connection.sh
+</code></pre></div>
+<h2 id="serve-guacamole-on-a-domain-with-tls">Serve Guacamole on a domain with TLS</h2>
+<p>Guacamole itself speaks HTTP on port <code>8080</code> inside the stack (published as
+<code>GUACAMOLE_HTTP_PORT</code>, default <code>8081</code>). To serve it as
+<code>https://your.domain/...</code>, terminate TLS in front of the stack with the
+included nginx proxy and the certificate you already have.</p>
+<p>On AIDA DSP, follow
+<a href="../../getting-started/exposing-https-services/">Exposing HTTPS services</a>
+first (domain, CNAME or namespaced name, floating IP, then the cert and key
+from support). Public traffic reaches your VM only through the DSP edge
+(<code>10.253.254.248/29</code>); OpenStack security groups must allow that path. See
+also <a href="../../getting-started/vm-access/">VM access</a> for floating IPs and
+security groups in Horizon.</p>
+<h3 id="openstack-floating-ip-and-security-groups">OpenStack: floating IP and security groups</h3>
+<p>In OpenStack Horizon (DSP project):</p>
+<ol>
+<li><strong>Associate a floating IP</strong> with the VM that runs this stack
+   (Instances → Actions → Associate Floating IP). Use that address when you
+   contact support for the domain and certificate.</li>
+<li><strong>Create or edit a security group</strong> that allows the TLS proxy ports from
+   the DSP edge only:</li>
+<li>Ingress <strong>TCP 443</strong> (HTTPS) from <code>10.253.254.248/29</code></li>
+<li>Ingress <strong>TCP 80</strong> (HTTP → HTTPS redirect) from <code>10.253.254.248/29</code></li>
+<li><strong>Attach</strong> that security group to the instance
+   (Instances → Actions → Edit Security Groups).</li>
+<li><strong>Do not</strong> open Postgres (<code>5432</code>), guacd (<code>4822</code>), Guacamole’s plain HTTP
+   port (<code>8081</code>), or direct RDP/SSH (<code>3389</code> / <code>2022</code>) to the floating IP or
+   to <code>0.0.0.0/0</code>. Keep those for localhost / internal use only.</li>
+</ol>
+<p>After support has mapped the domain to the floating IP and issued certificates,
+continue with the steps below.</p>
+<h3 id="1-install-tls-materials-for-nginx">1. Install TLS materials for nginx</h3>
+<p>nginx (Compose profile <code>tls</code>) mounts <code>./certs</code> read-only. Put the support-issued
+files there as <code>fullchain.pem</code> (leaf + intermediates) and <code>privkey.pem</code>:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>certs
+install<span class="w"> </span>-m<span class="w"> </span><span class="m">644</span><span class="w"> </span>/path/to/your-fullchain.pem<span class="w"> </span>certs/fullchain.pem
+install<span class="w"> </span>-m<span class="w"> </span><span class="m">600</span><span class="w"> </span>/path/to/your-privkey.pem<span class="w">   </span>certs/privkey.pem
+</code></pre></div>
+<p>Rename or symlink if support gave you other filenames (e.g. <code>cert.crt</code> /
+<code>cert.key</code>); the paths above are what <code>nginx.conf</code> expects.</p>
+<h3 id="2-point-the-stack-at-the-public-hostname">2. Point the stack at the public hostname</h3>
+<p>In <code>.env</code>, set <code>SERVER_NODENAME</code> to the FQDN (not <code>localhost</code>):</p>
+<div class="highlight"><pre><span></span><code>SERVER_NODENAME=your.domain.example
+</code></pre></div>
+<p>If you use OpenID Connect, also set the redirect URI to HTTPS:</p>
+<div class="highlight"><pre><span></span><code>OPENID_REDIRECT_URI=https://your.domain.example/remote-desktops/
+</code></pre></div>
+<p>and recreate Guacamole after editing:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--force-recreate<span class="w"> </span>guacamole
+</code></pre></div>
+<h3 id="3-start-the-stack-with-the-tls-proxy">3. Start the stack with the TLS proxy</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>tls<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div>
+<p>nginx listens on <strong>443</strong> (HTTPS) and redirects <strong>80</strong> to HTTPS. It proxies:</p>
+<ul>
+<li><code>/remote-desktops/</code> → Guacamole (<code>guacamole:8080</code>), with WebSocket upgrade
+  headers required for remote desktop sessions</li>
+</ul>
+<p>Public URL:</p>
+<ul>
+<li>Guacamole: <code>https://your.domain.example/remote-desktops/</code></li>
+</ul>
+<p>Without <code>--profile tls</code>, the stack still runs on HTTP <code>8081</code> as in the
+recipe above. Local HTTP on <code>GUACAMOLE_HTTP_PORT</code> remains available even when
+the TLS profile is enabled (useful for admin scripts on the VM); prefer the
+HTTPS URL for browser access from outside.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
