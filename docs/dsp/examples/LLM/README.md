@@ -3,10 +3,10 @@
 This folder is a self-contained recipe for serving a local model on a GPU
 virtual machine in **AIDA DSP**. Two backends are covered:
 
-| Backend | Image | Host port | Typical weights |
-| --- | --- | --- | --- |
-| **llama.cpp** | `ghcr.io/ggml-org/llama.cpp:full-cuda` | **8081** → 8080 | GGUF |
-| **vLLM** | `vllm/vllm-openai:latest` | **8000** → 8000 | Hugging Face / safetensors (directory under `/mnt/models`) |
+| Backend       | Image                                  | Host port       | Typical weights                                            |
+| ------------- | -------------------------------------- | --------------- | ---------------------------------------------------------- |
+| **llama.cpp** | `ghcr.io/ggml-org/llama.cpp:full-cuda` | **8081** → 8080 | GGUF                                                       |
+| **vLLM**      | `vllm/vllm-openai:latest`              | **8000** → 8000 | Hugging Face / safetensors (directory under `/mnt/models`) |
 
 Both expose an OpenAI-compatible HTTP API.
 
@@ -69,7 +69,7 @@ On your **local** machine (not the VM):
 pip install -U "huggingface_hub[cli]"
 ```
 
-Log in if the model repo requires it:
+Log in if the model repository requires it:
 
 ```local
 hf auth login
@@ -81,12 +81,12 @@ hf auth login
 
 Pick a GGUF (or a split quant folder) from Hugging Face. Examples:
 
-| Model (example) | Hugging Face repo (example) | Notes |
-| --- | --- | --- |
-| Qwen3-Next-80B-A3B-Thinking Q8_0 | [Qwen/Qwen3-Next-80B-A3B-Thinking-GGUF](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking-GGUF) | Thinking model; large Q8_0 |
-| Qwen3.5-122B-A10B Q8_0 (split) | [unsloth/Qwen3.5-122B-A10B-GGUF](https://huggingface.co/unsloth/Qwen3.5-122B-A10B-GGUF) | Multi-part GGUF under `Q8_0/` |
-| Qwen3-Coder-Next Q8_0 (split) | Search Hugging Face for `Qwen3-Coder-Next` GGUF | Multi-part; point `-m` at shard `00001` |
-| Distilled / community GGUF | e.g. a single `.gguf` file | Smaller; good for first tests |
+| Model (example)                  | Hugging Face repository (example)                                                                     | Notes                                   |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Qwen3-Next-80B-A3B-Thinking Q8_0 | [Qwen/Qwen3-Next-80B-A3B-Thinking-GGUF](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking-GGUF) | Thinking model; large Q8_0              |
+| Qwen3.5-122B-A10B Q8_0 (split)   | [unsloth/Qwen3.5-122B-A10B-GGUF](https://huggingface.co/unsloth/Qwen3.5-122B-A10B-GGUF)               | Multi-part GGUF under `Q8_0/`           |
+| Qwen3-Coder-Next Q8_0 (split)    | Search Hugging Face for `Qwen3-Coder-Next` GGUF                                                       | Multi-part; point `-m` at shard `00001` |
+| Distilled / community GGUF       | e.g. a single `.gguf` file                                                                            | Smaller; good for first tests           |
 
 ```local
 mkdir -p ~/llm-models
@@ -106,15 +106,15 @@ hf download unsloth/Qwen3.5-122B-A10B-GGUF \
 #### Hugging Face checkpoint (vLLM)
 
 vLLM expects a **model directory** (config + safetensors / Mistral format), not
-a single GGUF file. Download the full repo into a folder named as you will
-serve it (the directory name becomes `$MODEL_NAME` under `/mnt/models`):
+a single GGUF file. Download the full repository into a folder named as you
+will serve it (the directory name becomes `$MODEL_NAME` under `/mnt/models`):
 
-| Local folder name (`MODEL_NAME`) | Example Hugging Face repo |
-| --- | --- |
-| `Gemma-4-26B-A4B-it` | Search Hugging Face for the matching Gemma 4 instruct checkpoint |
-| `Mistral-7B-Instruct` | e.g. `mistralai/Mistral-7B-Instruct-v0.3` |
-| `MiniMax-M2.7-NVFP4` | Search Hugging Face for the MiniMax NVFP4 checkpoint |
-| `Llama-3.3-70B-Instruct` | e.g. `meta-llama/Llama-3.3-70B-Instruct` (gated; needs `hf auth login`) |
+| Local folder name (`MODEL_NAME`) | Example Hugging Face repository                                         |
+| -------------------------------- | ----------------------------------------------------------------------- |
+| `Gemma-4-26B-A4B-it`             | Search Hugging Face for the matching Gemma 4 instruct checkpoint        |
+| `Mistral-7B-Instruct`            | e.g. `mistralai/Mistral-7B-Instruct-v0.3`                               |
+| `MiniMax-M2.7-NVFP4`             | Search Hugging Face for the MiniMax NVFP4 checkpoint                    |
+| `Llama-3.3-70B-Instruct`         | e.g. `meta-llama/Llama-3.3-70B-Instruct` (gated; needs `hf auth login`) |
 
 ```local
 mkdir -p ~/llm-models
@@ -166,7 +166,7 @@ df -h /mnt
 
 ## Option A: llama.cpp (GGUF)
 
-### 1. Choose `MODEL_NAME`
+### 1. Choose `MODEL_NAME` (llama.cpp)
 
 `MODEL_NAME` is the path **inside** `/mnt/models` that llama.cpp should load.
 For split GGUFs, point at the **first** shard (`…-00001-of-0000N.gguf`).
@@ -216,7 +216,7 @@ nvidia-smi
 docker stop llama-server && docker rm llama-server
 ```
 
-### 3. Call the API
+### 3. Call the llama.cpp API
 
 ```remote
 curl -sS http://127.0.0.1:8081/v1/models | head
@@ -245,7 +245,7 @@ From your laptop, forward the port
 
 ## Option B: vLLM (Hugging Face checkpoints)
 
-### 1. Choose `MODEL_NAME`
+### 1. Choose `MODEL_NAME` (vLLM)
 
 `MODEL_NAME` is the **directory name** under `/mnt/models` (the folder you
 uploaded). Examples:
@@ -361,7 +361,7 @@ nvidia-smi
 docker stop "$MODEL_NAME" && docker rm "$MODEL_NAME"
 ```
 
-### 3. Call the API
+### 3. Call the vLLM API
 
 ```remote
 curl -sS http://127.0.0.1:8000/v1/models | head
