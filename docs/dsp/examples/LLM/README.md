@@ -17,17 +17,6 @@ Both expose an OpenAI-compatible HTTP API.
 
 ---
 
-## Important: model files cannot be downloaded inside the VM
-
-Outbound HTTPS from DSP VMs is restricted by the inspecting proxy. Large
-model weights on Hugging Face typically **cannot** be fetched from inside the
-secure environment.
-
-Download the model on your **local computer** with the Hugging Face CLI, then
-**SFTP** it onto the VM under `/mnt/models`.
-
----
-
 ## Prerequisites
 
 1. A **GPU** Linux VM on AIDA DSP (see
@@ -39,19 +28,23 @@ Download the model on your **local computer** with the Hugging Face CLI, then
 3. [Docker Engine](https://docs.docker.com/engine/install/) and the
    [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
    so `docker run --gpus all` works.
-4. On your laptop: SSH/`sftp` access via the DSP gateway (see
+4. SSH access to the VM via the DSP gateway (see
    [VM access](../../getting-started/vm-access.md) and the SSH config in the
-   GPU IaaS example), plus the Hugging Face CLI.
+   GPU IaaS example).
 5. Free host port **8081** (llama.cpp) and/or **8000** (vLLM).
 
-On a DSP VM, configure the inspecting HTTP proxy before pulling images. See
+On a DSP VM, configure the inspecting HTTP proxy before pulling images or
+downloading models. See
 [Basic setup for new VMs](../../getting-started/basic-setup-network.md).
 
 ---
 
-## Shared steps: download and upload models
+## Shared steps: download models from Hugging Face on the VM
 
-### 1. Prepare the models directory on the VM
+Models can be downloaded from Hugging Face directly on the VM, through the
+inspecting proxy.
+
+### 1. Prepare the models directory
 
 ```remote
 sudo mkdir -p /mnt/models
@@ -61,47 +54,61 @@ sudo chown "$USER:$USER" /mnt/models
 Use a volume with enough free space (for example the VM’s large data disk
 mounted at `/mnt`).
 
-### 2. Install the Hugging Face CLI on your laptop
+### 2. Install the Hugging Face Hub library and httpx
 
-On your **local** machine (not the VM):
-
-```local
-pip install -U "huggingface_hub[cli]"
+```remote
+pip install -U huggingface_hub httpx
 ```
 
-Log in if the model repository requires it:
+If the model repository is gated (for example Llama), export an access token
+from your Hugging Face account:
 
-```local
-hf auth login
+```remote
+export HF_TOKEN=hf_xxx
 ```
 
-### 3. Download the model on your laptop
+### 3. Download the model
+
+The download needs two workarounds for the inspecting proxy:
+
+- **`HF_HUB_DISABLE_XET=1`** disables the Xet storage backend, so files are
+  fetched over plain HTTPS through the proxy.
+- The proxy's certificate is rejected by Python's strict X.509 checks, so the
+  snippet relaxes `VERIFY_X509_STRICT` (certificate verification itself stays
+  enabled).
+
+Example: download a GGUF repository into `/mnt/models`:
+
+```remote
+HF_HUB_DISABLE_XET=1 python3 -c "
+import ssl
+_orig_ctx = ssl.create_default_context
+def _relaxed_ctx(*args, **kwargs):
+    ctx = _orig_ctx(*args, **kwargs)
+    ctx.verify_flags &= ~ssl.VERIFY_X509_STRICT
+    return ctx
+ssl.create_default_context = _relaxed_ctx
+
+from huggingface_hub import snapshot_download
+snapshot_download(repo_id='LiquidAI/LFM2.5-24B-A2B-GGUF', local_dir='/mnt/models/LFM2.5-24B-A2B-GGUF')
+"
+```
+
+Change `repo_id` and `local_dir` for other models. To download only part of a
+repository (for example one quantization of a GGUF repo), add
+`allow_patterns`, e.g.
+`snapshot_download(repo_id='unsloth/Qwen3.5-122B-A10B-GGUF', allow_patterns=['Q8_0/*'], local_dir='/mnt/models/Qwen3.5-122B-A10B')`.
 
 #### GGUF (llama.cpp)
 
 Pick a GGUF (or a split quant folder) from Hugging Face. Examples:
 
-| Model (example)                  | Hugging Face repository (example)                                                                     | Notes                                   |
+| Model (example)                  | `repo_id`                                                                                             | Notes                                   |
 | -------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| LFM2.5-24B-A2B                   | [LiquidAI/LFM2.5-24B-A2B-GGUF](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF)                   | Several quants; use `allow_patterns`    |
 | Qwen3-Next-80B-A3B-Thinking Q8_0 | [Qwen/Qwen3-Next-80B-A3B-Thinking-GGUF](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking-GGUF) | Thinking model; large Q8_0              |
 | Qwen3.5-122B-A10B Q8_0 (split)   | [unsloth/Qwen3.5-122B-A10B-GGUF](https://huggingface.co/unsloth/Qwen3.5-122B-A10B-GGUF)               | Multi-part GGUF under `Q8_0/`           |
 | Qwen3-Coder-Next Q8_0 (split)    | Search Hugging Face for `Qwen3-Coder-Next` GGUF                                                       | Multi-part; point `-m` at shard `00001` |
-| Distilled / community GGUF       | e.g. a single `.gguf` file                                                                            | Smaller; good for first tests           |
-
-```local
-mkdir -p ~/llm-models
-hf download Qwen/Qwen3-Next-80B-A3B-Thinking-GGUF \
-  --include "Qwen3-Next-80B-A3B-Thinking-Q8_0/*" \
-  --local-dir ~/llm-models
-```
-
-Split Unsloth-style example:
-
-```local
-hf download unsloth/Qwen3.5-122B-A10B-GGUF \
-  --include "Q8_0/*" \
-  --local-dir ~/llm-models/Qwen3.5-122B-A10B
-```
 
 #### Hugging Face checkpoint (vLLM)
 
@@ -109,56 +116,22 @@ vLLM expects a **model directory** (config + safetensors / Mistral format), not
 a single GGUF file. Download the full repository into a folder named as you
 will serve it (the directory name becomes `$MODEL_NAME` under `/mnt/models`):
 
-| Local folder name (`MODEL_NAME`) | Example Hugging Face repository                                         |
-| -------------------------------- | ----------------------------------------------------------------------- |
-| `Gemma-4-26B-A4B-it`             | Search Hugging Face for the matching Gemma 4 instruct checkpoint        |
-| `Mistral-7B-Instruct`            | e.g. `mistralai/Mistral-7B-Instruct-v0.3`                               |
-| `MiniMax-M2.7-NVFP4`             | Search Hugging Face for the MiniMax NVFP4 checkpoint                    |
-| `Llama-3.3-70B-Instruct`         | e.g. `meta-llama/Llama-3.3-70B-Instruct` (gated; needs `hf auth login`) |
+| Folder name (`MODEL_NAME`) | Example `repo_id`                                                       |
+| -------------------------- | ----------------------------------------------------------------------- |
+| `Gemma-4-26B-A4B-it`       | Search Hugging Face for the matching Gemma 4 instruct checkpoint        |
+| `Mistral-7B-Instruct`      | e.g. `mistralai/Mistral-7B-Instruct-v0.3`                               |
+| `MiniMax-M2.7-NVFP4`       | Search Hugging Face for the MiniMax NVFP4 checkpoint                    |
+| `Llama-3.3-70B-Instruct`   | e.g. `meta-llama/Llama-3.3-70B-Instruct` (gated; needs `HF_TOKEN`)      |
 
-```local
-mkdir -p ~/llm-models
-# Example: Mistral 7B Instruct
-hf download mistralai/Mistral-7B-Instruct-v0.3 \
-  --local-dir ~/llm-models/Mistral-7B-Instruct
-```
+For example, use
+`snapshot_download(repo_id='mistralai/Mistral-7B-Instruct-v0.3', local_dir='/mnt/models/Mistral-7B-Instruct')`
+in the snippet above.
 
-After download, confirm files exist:
-
-```local
-ls ~/llm-models
-find ~/llm-models -name '*.gguf' -o -name '*.safetensors' | head
-```
-
-### 4. SFTP the model files onto the VM
-
-If you configured SSH as in the GPU IaaS example (host alias such as
-`jupyter-demo` with `ProxyJump dspgateway`):
-
-```local
-sftp jupyter-demo
-```
-
-At the `sftp>` prompt, upload into `/mnt/models`:
-
-```local
-cd /mnt/models
-put -r ~/llm-models/Mistral-7B-Instruct
-# GGUF example:
-# put -r ~/llm-models/Qwen3.5-122B-A10B
-bye
-```
-
-Or with `scp`:
-
-```local
-scp -r ~/llm-models/Mistral-7B-Instruct jupyter-demo:/mnt/models/
-```
-
-On the VM, verify:
+### 4. Verify the download
 
 ```remote
 ls /mnt/models
+find /mnt/models -name '*.gguf' -o -name '*.safetensors' | head
 df -h /mnt
 ```
 
@@ -181,7 +154,7 @@ MODEL_NAME="Qwen3-Coder-Next/Qwen3-Coder-Next-Q8_0/Qwen3-Coder-Next-Q8_0-00001-o
 MODEL_NAME="Qwen3-Next-80B-A3B-Thinking-Q8_0/Qwen3-Next-80B-A3B-Thinking-Q8_0.gguf"
 ```
 
-Set exactly one of these (matching what you uploaded):
+Set exactly one of these (matching what you downloaded):
 
 ```remote
 export MODEL_NAME="Qwen3-Next-80B-A3B-Thinking-Q8_0/Qwen3-Next-80B-A3B-Thinking-Q8_0.gguf"
@@ -248,7 +221,7 @@ From your laptop, forward the port
 ### 1. Choose `MODEL_NAME` (vLLM)
 
 `MODEL_NAME` is the **directory name** under `/mnt/models` (the folder you
-uploaded). Examples:
+downloaded into). Examples:
 
 ```remote
 MODEL_NAME=Gemma-4-26B-A4B-it
@@ -393,5 +366,4 @@ From your laptop, forward port **8000**
   or lower `--max-model-len` / `--gpu-memory-utilization` (vLLM) or `-ngl`
   (llama.cpp).
 - **Image pulls**: if `docker pull` fails on the VM, fix proxy/CA setup first
-  ([basic network setup](../../getting-started/basic-setup-network.md)); do not
-  try to download model weights as a workaround for image pull failures.
+  ([basic network setup](../../getting-started/basic-setup-network.md)).
