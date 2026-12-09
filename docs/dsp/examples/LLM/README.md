@@ -95,7 +95,7 @@ snapshot_download(repo_id='LiquidAI/LFM2.5-24B-A2B-GGUF', local_dir='/mnt/models
 ```
 
 Change `repo_id` and `local_dir` for other models. To download only part of a
-repository (for example one quantization of a GGUF repo), add
+repository (for example one quantization of a GGUF repository), add
 `allow_patterns`, e.g.
 `snapshot_download(repo_id='unsloth/Qwen3.5-122B-A10B-GGUF', allow_patterns=['Q8_0/*'], local_dir='/mnt/models/Qwen3.5-122B-A10B')`.
 
@@ -116,12 +116,12 @@ vLLM expects a **model directory** (config + safetensors / Mistral format), not
 a single GGUF file. Download the full repository into a folder named as you
 will serve it (the directory name becomes `$MODEL_NAME` under `/mnt/models`):
 
-| Folder name (`MODEL_NAME`) | Example `repo_id`                                                       |
-| -------------------------- | ----------------------------------------------------------------------- |
-| `Gemma-4-26B-A4B-it`       | Search Hugging Face for the matching Gemma 4 instruct checkpoint        |
-| `Mistral-7B-Instruct`      | e.g. `mistralai/Mistral-7B-Instruct-v0.3`                               |
-| `MiniMax-M2.7-NVFP4`       | Search Hugging Face for the MiniMax NVFP4 checkpoint                    |
-| `Llama-3.3-70B-Instruct`   | e.g. `meta-llama/Llama-3.3-70B-Instruct` (gated; needs `HF_TOKEN`)      |
+| Folder name (`MODEL_NAME`) | Example `repo_id`                                                  |
+| -------------------------- | ------------------------------------------------------------------ |
+| `Gemma-4-26B-A4B-it`       | Search Hugging Face for the matching Gemma 4 instruct checkpoint   |
+| `Mistral-7B-Instruct`      | e.g. `mistralai/Mistral-7B-Instruct-v0.3`                          |
+| `MiniMax-M2.7-NVFP4`       | Search Hugging Face for the MiniMax NVFP4 checkpoint               |
+| `Llama-3.3-70B-Instruct`   | e.g. `meta-llama/Llama-3.3-70B-Instruct` (gated; needs `HF_TOKEN`) |
 
 For example, use
 `snapshot_download(repo_id='mistralai/Mistral-7B-Instruct-v0.3', local_dir='/mnt/models/Mistral-7B-Instruct')`
